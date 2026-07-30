@@ -1,0 +1,8 @@
+import { useMemo, useState } from 'react';
+import { Page } from '../components/Layout';
+import { useCollection } from '../hooks/useCollection';
+import { tasks as seedTasks } from '../utils/seed';
+import type { Task, TaskStatus } from '../types';
+
+const columns: TaskStatus[] = ['Todo', 'In Progress', 'Completed'];
+export default function Tasks() { const { items, update } = useCollection<Task>('tasks', seedTasks); const [query, setQuery] = useState(''); const filtered = useMemo(() => items.filter((task) => task.title.toLowerCase().includes(query.toLowerCase())), [items, query]); return <Page><input className="input max-w-xl" placeholder="Search tasks" value={query} onChange={(event) => setQuery(event.target.value)}/><section className="grid gap-5 lg:grid-cols-3">{columns.map((column) => <div className="card" key={column}><h2 className="mb-4 text-lg font-bold">{column}</h2><div className="space-y-3">{filtered.filter((task) => task.status === column).map((task) => <article className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800" key={task.id}><div className="flex items-center justify-between"><p className="font-semibold">{task.title}</p><span className="badge bg-brand-500/10 text-brand-500">{task.priority}</span></div><p className="mt-2 text-sm text-slate-500">{task.description}</p><p className="mt-4 text-xs text-slate-500">{task.assignee} · {task.dueDate}</p><select className="input mt-3" value={task.status} onChange={(event) => update(task.id, { status: event.target.value as TaskStatus })}>{columns.map((item)=><option key={item}>{item}</option>)}</select></article>)}</div></div>)}</section></Page>; }

@@ -1,0 +1,7 @@
+import { useState } from 'react';
+import toast from 'react-hot-toast';
+import { FiClock } from 'react-icons/fi';
+import { Page } from '../components/Layout';
+import { attendance } from '../utils/seed';
+
+export default function Attendance() { const [clocked, setClocked] = useState(false); const total = attendance.reduce((sum, item) => sum + item.hours, 0); return <Page><section className="grid gap-6 lg:grid-cols-[.8fr_1.2fr]"><div className="card text-center"><div className="mx-auto mb-5 grid size-20 place-items-center rounded-3xl bg-brand-500/10 text-3xl text-brand-500"><FiClock /></div><p className="text-slate-500">Today · July 30, 2026</p><p className="mt-2 text-4xl font-bold">{clocked ? 'Clocked in' : 'Ready to start'}</p><button className="btn-primary mt-6 w-full" onClick={() => { setClocked(!clocked); toast.success(clocked ? 'Clocked out' : 'Clocked in'); }}>{clocked ? 'Clock Out' : 'Clock In'}</button></div><div className="card"><h2 className="mb-4 text-xl font-bold">Monthly summary</h2><div className="grid gap-3 md:grid-cols-2">{attendance.map((day)=><div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800" key={day.id}><p className="font-semibold">{day.date}</p><p className="text-sm text-slate-500">{day.clockIn} - {day.clockOut} · {day.hours}h</p></div>)}</div><p className="mt-6 text-2xl font-bold">{total.toFixed(1)} hours logged</p></div></section></Page>; }

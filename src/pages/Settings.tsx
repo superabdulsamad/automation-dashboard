@@ -1,0 +1,5 @@
+import toast from 'react-hot-toast';
+import { Page } from '../components/Layout';
+import { useTheme } from '../contexts/ThemeContext';
+
+export default function Settings() { const { theme, toggleTheme } = useTheme(); return <Page><section className="grid gap-6 lg:grid-cols-2"><div className="card"><h2 className="text-xl font-bold">Workspace preferences</h2><div className="mt-5 space-y-4"><label className="flex items-center justify-between rounded-2xl bg-slate-100 p-4 dark:bg-slate-800">Dark mode <input type="checkbox" checked={theme === 'dark'} onChange={toggleTheme}/></label><select className="input"><option>English</option><option>Spanish</option><option>French</option></select></div></div><div className="card"><h2 className="text-xl font-bold">Security & API keys</h2><input className="input mt-5" type="password" placeholder="New password"/><input className="input mt-3" placeholder="LLM provider key alias"/><button className="btn-primary mt-4" onClick={() => toast.success('Settings saved')}>Save settings</button></div></section></Page>; }
